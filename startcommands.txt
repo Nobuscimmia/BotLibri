@@ -1,0 +1,94 @@
+═══════════════════════════════════════════════════════════════
+  Unified BPE Bot — Film · Serie · Manga · Comics · Libri
+═══════════════════════════════════════════════════════════════
+
+── SETUP ──────────────────────────────────────────────────────
+
+1. Crea virtual environment:
+   python -m venv .venv
+
+2. Attiva (PowerShell):
+   & .\.venv\Scripts\Activate.ps1
+
+3. Installa dipendenze:
+   pip install -r requirements.txt
+
+4. Configura config.py o le variabili d'ambiente.
+
+── CONFIGURAZIONE CANALI BOOK ──────────────────────────────────
+
+In config.py imposta gli ID dei nuovi canali:
+   CHANNEL_MANGA   = -100xxxxxxxxx   (canale manga)
+   CHANNEL_COMICS  = -100xxxxxxxxx   (canale fumetti/comics)
+   CHANNEL_LIBRI   = -100xxxxxxxxx   (canale libri/ebook)
+
+── API ESTERNE ─────────────────────────────────────────────────
+
+Manga:  Jikan/MyAnimeList — NESSUNA chiave richiesta
+
+Comic:  Comic Vine — chiave gratuita da:
+        https://comicvine.gamespot.com/api/
+        Imposta env: COMICVINE_KEY=la-tua-chiave
+        (senza chiave, il canale comics non farà ricerche)
+
+Libri:  Google Books — funziona senza chiave (quota ridotta)
+        Per quota più alta:
+        https://console.cloud.google.com/ → Books API
+        Imposta env: GOOGLE_BOOKS_KEY=la-tua-chiave
+
+── START ──────────────────────────────────────────────────────
+
+& .\.venv\Scripts\Activate.ps1
+python Start.py
+
+Oppure: run.bat
+
+── BOT COMMANDS ───────────────────────────────────────────────
+
+Utente (DM):
+  /start               — Messaggio di benvenuto
+  /request             — Richiedi film o serie TV
+  /book_request        — Richiedi manga, fumetto o libro
+  /mie_richieste       — Visualizza le tue richieste
+  /help                — Lista comandi
+
+Canale (in reply a un file):
+  /cerca               — Ricerca automatica dal nome file
+  /cerca <titolo>      — Ricerca manuale
+
+Admin:
+  /admin               — Gestione richieste in attesa
+  /stats               — Statistiche database
+  /cleanup             — Rimozione richieste vecchie
+  /Admindatabaseupdate — Scansione storico canale
+  /rebindold           — Rebind voti legacy
+
+── PATTERN FILENAME SUPPORTATI ────────────────────────────────
+
+  Film / Serie:
+    Show_S01E05_Title.mkv
+    Movie_Name_2024.mkv
+
+  Manga / Comics:
+    MangaTitle_Vol.03_Ch.021.cbz
+    MangaTitle - Volume 3.pdf
+    ComicTitle_#045.cbr
+    001_ChapterTitle.cbz
+    Tome_5.cbr
+
+  Libri:
+    Autore_-_Titolo_(2023).epub
+    TitoloLibro.pdf
+    Nome.mobi
+
+  Estensioni supportate per canali book:
+    .cbz .cbr .cb7 .cbt .pdf .epub .mobi .azw3 .djvu .zip .rar
+
+── NOTE ───────────────────────────────────────────────────────
+
+- Il bot deve avere diritti admin in tutti i canali
+- Il database (bot.db) viene creato automaticamente con
+  le nuove tabelle: books, book_votes, book_user_votes
+- Jikan (manga) ha rate-limit: 3 req/sec — il bot lo gestisce
+  automaticamente con una coda
+- Per i fumetti senza COMICVINE_KEY, usa /cerca manualmente

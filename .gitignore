@@ -1,0 +1,19 @@
+# Tokens, API keys and channel IDs: never commit (use config.example.py)
+config.py
+
+# Database with user requests and votes
+*.db
+*.db-*
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+testenv/
+build/
+dist/
+*.spec
+*.log
+.env
+Thumbs.db
+desktop.ini
